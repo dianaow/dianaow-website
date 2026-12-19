@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { getHighlighter } from 'shiki'
+  import { createHighlighter } from 'shiki'
 
   export let lang = 'javascript'
   export let steps = [];
@@ -34,7 +34,7 @@
   }
 
   onMount(async () => {
-    const shikiHighlighter = await getHighlighter({
+    const shikiHighlighter = await createHighlighter({
       themes: ['rose-pine-moon'],
       langs: ['javascript', 'typescript', 'svelte', 'python']
     })

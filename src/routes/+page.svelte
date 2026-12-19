@@ -5,6 +5,7 @@
   import { cubicOut } from 'svelte/easing';
   import data from '$lib/data/metadata.json';
   import { RectArrangement } from '$lib/helper/rectpacking.js';
+  import Seo from '$lib/Seo.svelte';
 
   let hoveredTitle = null;
   let pixiContainer;
@@ -248,7 +249,7 @@
     
     // Load all textures
     try {
-      await Promise.all(data.reverse().map(async (item, index) => {
+      await Promise.all([...data].reverse().map(async (item, index) => {
         // Load texture
         const texture = await loadAsset(item.image);
         if(!texture) return
@@ -397,7 +398,7 @@
 
   function handleKeydown(event) {
     // Only handle escape if PixiJS is initialized and we have a selected project
-    if (event.key === 'Escape' && isPixiInitialized && selectedProject) {
+    if (event.key === 'Escape' && app && selectedProject) {
         exitFullscreen();
     }
   }
@@ -453,19 +454,28 @@
   });
 </script>
 
+<Seo
+  title="Diana Ow - Data Visualization & Web Development Portfolio"
+  description="Explore interactive data visualizations and web development projects by Diana Ow."
+  path="/"
+/>
+
 <div class="flex h-screen w-full">
+  <a href="#project-list" class="skip-link">Skip to project list</a>
   <div class="absolute top-20 left-0 w-full h-full" bind:this={pixiContainer}>
     {#if !isFullscreenReady}
       <button 
         class="absolute top-0 right-4 px-4 py-2 bg-slate-800 text-white rounded hover:bg-slate-700 transition-colors"
         on:click={toggleClusterLayout}
+        aria-label={isClustered ? "Scatter project thumbnails" : "Cluster project thumbnails"}
       >
         {isClustered ? 'Scatter' : 'Cluster'}
       </button>
     {/if}
   </div>
   {#if !isFullscreenReady}
-    <div class="absolute top-20 left-0 w-1/3 p-8 h-screen">
+    <div id="project-list" class="absolute top-20 left-0 w-1/3 p-8 h-screen z-10">
+      <h1 class="sr-only">Diana Ow — project showcase</h1>
       <p class="pb-5">Web Developer with interest in data visualizations. I build data-rich web applications, interactive visual interfaces and data dashboards.</p>
       <ul class="list-disc pb-5">
         <li class='text-xs p-0 m-0'>D3.js</li>
@@ -477,7 +487,8 @@
 
       <div class="max-h-[65%] overflow-y-auto">
         <table class="w-full border-collapse">
-          <thead class="sticky top-0 bg-slate-rev950">
+          <caption class="sr-only">Projects with category and date</caption>
+          <thead class="sticky top-0 bg-slate-950">
             <tr class="border-b border-gray-200">
               <th class="text-left text-white text-sm p-2">Title</th>
               <th class="text-left text-white text-sm p-2">Category</th>
@@ -488,13 +499,22 @@
             {#each data as item}
               <tr 
                 class="border-b border-gray-200 hover:bg-slate-900 cursor-pointer"
+                tabindex="0"
                 on:mouseenter={() => handleRowHover(item.title)}
                 on:mouseleave={() => handleRowHover(null)}
+                on:focus={() => handleRowHover(item.title)}
+                on:blur={() => handleRowHover(null)}
                 on:click={() => handleRowClick(item.title)}
+                on:keydown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleRowClick(item.title);
+                  }
+                }}
               >
-              <td class="text-white text-sm p-2">{item.title}</td>
-              <td class="text-white text-sm p-2">{item.category}</td>
-              <td class="text-white text-sm p-2">{item.date}</td>
+                <td class="text-white text-sm p-2">{item.title}</td>
+                <td class="text-white text-sm p-2">{item.category}</td>
+                <td class="text-white text-sm p-2">{item.date}</td>
               </tr>
             {/each}
           </tbody>
@@ -506,19 +526,21 @@
 
 {#if selectedProject}
   <!-- Project details -->
-  <div 
+  <aside 
     class="absolute top-0 left-0 z-10 w-1/4 h-full p-12 bg-slate-950 text-white pointer-events-auto"
     transition:fly={{ x: -50, duration: 800, delay: 300, easing: cubicOut }}
+    aria-labelledby="project-details-title"
   >
     <button
         class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
         on:click={exitFullscreen}
+        aria-label="Close project details"
     >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
     </button>
-    <h1 class="text-4xl font-bold mb-6">{selectedProject.title}</h1>
+    <h2 id="project-details-title" class="text-4xl font-bold mb-6">{selectedProject.title}</h2>
     
     <div class="space-y-8">
       <div>
@@ -526,27 +548,27 @@
       </div>
 
       <div>
-        <h2 class="text-base font-semibold mt-3 mb-1">Category</h2>
+        <h3 class="text-base font-semibold mt-3 mb-1">Category</h3>
         <p class="text-base text-white/90 mt-1">{selectedProject.category}</p>
       </div>
 
       <div>
-        <h2 class="text-base font-semibold mt-3 mb-1">Date</h2>
+        <h3 class="text-base font-semibold mt-3 mb-1">Date</h3>
         <p class="text-base text-white/90 mt-1">{selectedProject.date}</p>
       </div>
 
       <div>
-        <h2 class="text-base font-semibold mt-3 mb-1">technologies</h2>
+        <h3 class="text-base font-semibold mt-3 mb-1">technologies</h3>
         <p class="text-base text-white/90 mt-1">{selectedProject.technologies}</p>
       </div>
 
       <div>
-        <h2 class="text-base font-semibold mt-3 mb-1">website</h2>
+        <h3 class="text-base font-semibold mt-3 mb-1">website</h3>
         <p class="text-base text-white/90 mt-1"><a href={selectedProject.url} class="font-medium text-blue-600 dark:text-blue-500 hover:underline">{selectedProject.title}</a></p>
       </div>
 
     </div>
-  </div>
+  </aside>
 {/if}
 
 <style>

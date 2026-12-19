@@ -41,7 +41,7 @@ const highlightCode = async (code, lang, meta) => {
 };
 
 const mdsvexOptions = {
-    extensions: ['.md', '.svelte'],
+    extensions: ['.md', '.svx'],
     highlight: {
         highlighter: highlightCode,
     },

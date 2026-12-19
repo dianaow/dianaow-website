@@ -1,80 +1,79 @@
 <script lang="ts">
 	import { formatDate } from '$lib/utils'
+	import Seo from '$lib/Seo.svelte'
+	import { page } from '$app/stores'
 
 	export let data
+
+	$: path = `/posts/${$page.params.slug}`
 </script>
 
-<!-- SEO -->
-<svelte:head>
-	<title>{data.meta.title}</title>
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content={data.meta.title}/>
-	<meta property="og:image" content={data.meta.thumbnail}/>
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:site" content="@notforcasual">
-	<meta name="twitter:title" content={data.meta.title}>
-	<meta name="twitter:description" content={data.meta.description}>
-	<meta name="twitter:image" content={data.meta.thumbnail}>
-</svelte:head>
+<Seo
+	title={data.meta.title}
+	description={data.meta.description}
+	path={path}
+	image={data.meta.thumbnail}
+	type="article"
+/>
 
 {#if data.meta.type !== 'casestudy'}
 <article>
-  <!-- Title -->
-	<hgroup>
-		<h1>{data.meta.title}</h1>
-		<p>Published at {formatDate(data.meta.date)}</p>
-	</hgroup>
+	<header>
+		<hgroup>
+			<h1>{data.meta.title}</h1>
+			<p>Published at {formatDate(data.meta.date)}</p>
+		</hgroup>
 
-  <!-- Tags -->
-	<div class="tags">
-		{#each data.meta.categories as category}
-			<button>{category}</button>
-		{/each}
-	</div>
+		{#if data.meta.categories?.length}
+			<div class="tags">
+				{#each data.meta.categories as category}
+					<button type="button">{category}</button>
+				{/each}
+			</div>
+		{/if}
+	</header>
 
-  <!-- Post -->
-	<div>
+	<section>
 		<svelte:component this={data.content} />
-	</div>
+	</section>
 </article>
 {/if}
 
 {#if data.meta.type === 'casestudy'}
 <article class="centered">
-  <!-- Title -->
-  <hgroup style="text-align: center;">
-    <h1>{data.meta.title}</h1>
-  </hgroup>
+	<header style="text-align: center;">
+		<hgroup>
+			<h1>{data.meta.title}</h1>
+		</hgroup>
 
-  <!-- Image -->
-  {#if data.meta.image}
-    <div class="image-container">
-      <img src={data.meta.image} alt="Article image" style="border-radius: 8px;"/>
-    </div>
-  {/if}
+		{#if data.meta.image}
+			<div class="image-container">
+				<img src={data.meta.image} alt={data.meta.title} style="border-radius: 8px;"/>
+			</div>
+		{/if}
 
-  <!-- Tags -->
-  <div class="tags" style="text-align: center;">
-		<p style="font-size: 0.75em;">{formatDate(data.meta.date)}</p>
-    {#each data.meta.categories as category}
-      <button>{category}</button>
-    {/each}
-  </div>
+		<div class="tags" style="text-align: center;">
+			<p style="font-size: 0.75em;">{formatDate(data.meta.date)}</p>
+			{#each data.meta.categories as category}
+				<button type="button">{category}</button>
+			{/each}
+		</div>
 
-  <!-- Links -->
-  <div class="links" style="text-align: center;">
-    {#if data.meta.website}
-      <a href={data.meta.website} target="_blank" style="margin-right: 10px;">Website</a>
-    {/if}
-    {#if data.meta.github}
-      <a href={data.meta.github} target="_blank" style="margin-right: 10px;">GitHub</a>
-    {/if}
-  </div>
+		{#if data.meta.website || data.meta.github}
+			<nav class="links" style="text-align: center;" aria-label="Project links">
+				{#if data.meta.website}
+					<a href={data.meta.website} target="_blank" rel="noopener noreferrer" style="margin-right: 10px;">Website</a>
+				{/if}
+				{#if data.meta.github}
+					<a href={data.meta.github} target="_blank" rel="noopener noreferrer" style="margin-right: 10px;">GitHub</a>
+				{/if}
+			</nav>
+		{/if}
+	</header>
 
-  <!-- Post Content -->
-  <div>
-    <svelte:component this={data.content} />
-  </div>
+	<section>
+		<svelte:component this={data.content} />
+	</section>
 </article>
 {/if}
 
@@ -84,4 +83,3 @@
     margin: 0 auto;
   }
 </style>
-

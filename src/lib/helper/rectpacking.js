@@ -1,5 +1,4 @@
 import createIntervalTree from "interval-tree-1d";
-console.log(createIntervalTree)
 /**
  *  Vertex as in the ´Vertex List´ paper of Esperanca and Samet, 1998
  **/

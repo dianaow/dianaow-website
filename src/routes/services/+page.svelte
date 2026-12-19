@@ -1,6 +1,7 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
   import { Application, Assets, Sprite, Container } from 'pixi.js';
+  import Seo from '$lib/Seo.svelte';
   
   const GRID_COLUMNS = 4;
   const PADDING = 16;
@@ -106,111 +107,111 @@
   });
 </script>
 
-<div class="max-w-6xl mx-auto px-4 py-8">
-  <!-- Services Section -->
-  <div class="mb-12">
-    <h1 class="text-4xl font-bold mb-4 text-center">Network Visualization Solutions</h1>
+<Seo
+  title="Network Visualization Solutions | Diana Ow"
+  description="Interactive network visualization packages for relationship mapping — Basic, Professional, and Enterprise tiers."
+  path="/services"
+/>
+
+<article class="max-w-6xl mx-auto px-4 py-8">
+  <section class="mb-12" aria-labelledby="services-heading">
+    <h1 id="services-heading" class="text-4xl font-bold mb-4 text-center">Network Visualization Solutions</h1>
     <p class="text-xl text-gray-600 mb-8 text-center">
       Transform your data into powerful, interactive network visualizations
     </p>
     
-    <!-- Service Tiers -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-      <!-- Basic Tier -->
-      <div class="bg-white rounded-lg shadow-lg p-6">
-        <h2 class="text-2xl font-bold mb-4">Basic</h2>
+      <section class="bg-white rounded-lg shadow-lg p-6" aria-labelledby="tier-basic">
+        <h2 id="tier-basic" class="text-2xl font-bold mb-4">Basic</h2>
         <p class="text-3xl font-bold text-blue-600 mb-4">$499</p>
         <ul class="space-y-2 mb-6">
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Up to 100 nodes
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Force-directed layout
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Basic interactivity
           </li>
         </ul>
-        <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+        <button type="button" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
           Get Started
         </button>
-      </div>
+      </section>
 
-      <!-- Professional Tier -->
-      <div class="bg-white rounded-lg shadow-lg p-6">
-        <h2 class="text-2xl font-bold mb-4">Professional</h2>
+      <section class="bg-white rounded-lg shadow-lg p-6" aria-labelledby="tier-professional">
+        <h2 id="tier-professional" class="text-2xl font-bold mb-4">Professional</h2>
         <p class="text-3xl font-bold text-blue-600 mb-4">$999</p>
         <ul class="space-y-2 mb-6">
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Up to 500 nodes
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Multiple layouts
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Advanced filtering
           </li>
         </ul>
-        <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+        <button type="button" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
           Get Started
         </button>
-      </div>
+      </section>
 
-      <!-- Enterprise Tier -->
-      <div class="bg-white rounded-lg shadow-lg p-6">
-        <h2 class="text-2xl font-bold mb-4">Enterprise</h2>
+      <section class="bg-white rounded-lg shadow-lg p-6" aria-labelledby="tier-enterprise">
+        <h2 id="tier-enterprise" class="text-2xl font-bold mb-4">Enterprise</h2>
         <p class="text-3xl font-bold text-blue-600 mb-4">Custom</p>
         <ul class="space-y-2 mb-6">
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Unlimited nodes
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Custom algorithms
           </li>
           <li class="flex items-center">
-            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             Priority support
           </li>
         </ul>
-        <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+        <button type="button" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
           Contact Us
         </button>
-      </div>
+      </section>
     </div>
-  </div>
+  </section>
 
-  <!-- Image Grid -->
-  <div class="mt-12">
-    <h2 class="text-2xl font-bold mb-6">Example Visualizations</h2>
-    <div bind:this={pixiContainer} class="w-full" style="height: 800px;"></div>
-  </div>
-</div>
+  <section class="mt-12" aria-labelledby="examples-heading">
+    <h2 id="examples-heading" class="text-2xl font-bold mb-6">Example Visualizations</h2>
+    <div bind:this={pixiContainer} class="w-full" style="height: 800px;" role="img" aria-label="Interactive grid of network visualization examples"></div>
+  </section>
+</article>
 
 <style>
   :global(canvas) {

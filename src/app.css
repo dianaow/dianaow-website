@@ -49,6 +49,49 @@
   }
 }
 
+@layer base {
+  :root {
+    --primary-color: #020617;
+    --text-color: #ffffff;
+    --accent-color: #3b82f6;
+  }
+
+  *:focus {
+    @apply outline-2 outline outline-offset-2 outline-indigo-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    @apply absolute -top-10 left-0 bg-slate-950 text-white p-2 z-50;
+  }
+
+  .skip-link:focus {
+    @apply top-0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
 html,
 body {
 	height: 100%;
@@ -136,7 +179,6 @@ blockquote {
   border: 1px solid lightskyblue;
 }
 
-
 figure {
   margin: 2rem;
 }
@@ -146,15 +188,17 @@ figcaption {
   font-size: 10px;
   color: white;
 }
+
 pre {
-  max-width: 100%; /* Set the max-width as per your layout */
-  overflow-x: auto; /* Enable horizontal scrolling */
-  padding: 1rem; /* Optional: Add some padding */
-  border-radius: 8px; /* Optional: Add rounded corners */
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
   margin: 20px 0px;
   max-height: 750px;
   overflow-y: scroll;
 }
+
 code {
   position: relative;
 }

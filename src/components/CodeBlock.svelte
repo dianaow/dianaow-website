@@ -1,6 +1,6 @@
 <script>
   import { onMount, afterUpdate } from 'svelte';
-  import { getHighlighter } from 'shiki'
+  import { createHighlighter } from 'shiki'
   
   export let height = '720px';
   export let lang = 'javascript'
@@ -189,7 +189,7 @@
   async function initializeCodeBlock() {
     console.log('[CodeBlock] Starting initialization');
     try {
-      const shikiHighlighter = await getHighlighter({
+      const shikiHighlighter = await createHighlighter({
         themes: ['rose-pine-moon'],
         langs: ['javascript', 'typescript', 'svelte', 'python']
       });
